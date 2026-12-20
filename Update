@@ -1,0 +1,3 @@
+mv ~/index.html ~/wedding/public/index.html
+cd ~/wedding
+firebase deploy --only hosting --project mario-mariam-wedding
