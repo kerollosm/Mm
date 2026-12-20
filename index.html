@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario and Mariam wedding</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mario &amp; Mariam">
+<meta property="og:description" content="Monday 11 January 2027 · 6:30 PM · Church of Archangel Michael, Sheraton, Cairo">
+<meta property="og:image" content="https://mario-mariam-wedding.web.app/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An animated wedding invitation webpage with a live countdown to the ceremony. Ivory and gold, with falling petals, a hand-drawn church arch, the couple's names in script and the date, time and church below. Opens with an ivory linen envelope with a gold-lined flap and a gold wax seal, then soft piano music, then shows a Psalm verse. Switches between English and Arabic. A save-the-date or wedding countdown site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allison&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f1e9db;--paper:#fbf6ec;--ink:#3e2f26;--soft:#6b5444;--gold:#8a6a42;--line:#c4a57a;--band:#3b2c23;--bandink:#f6ecdc}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:url(linen.png),radial-gradient(ellipse 90% 60% at 50% 30%,#f7f1e6,#ede3d2 80%) fixed,var(--bg);color:var(--ink);font:20px/1.55 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
+html[lang=ar] body{font-family:'Amiri','Times New Roman',serif;font-size:21px}
+html[lang=en] .ar,html[lang=ar] .en{display:none}
+a{color:inherit}
+button,a.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.eyebrow,.stage img,.invite,.count{opacity:1!important;transform:none!important}h1{clip-path:none!important}.arch{stroke-dashoffset:0!important}}
+</style>
+<script>document.documentElement.classList.add('closed')</script>
+<style>
+html.closed .hero,html.closed .hero *{animation-play-state:paused!important}
+html.closed body{overflow:hidden}
+html.closed #petals{z-index:11}
+</style>
+</head>
+<body>
+
+<style>
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:fixed;top:0;left:0;right:0;z-index:12;pointer-events:none;display:flex;justify-content:flex-end;align-items:center;padding:14px max(4vw,16px);background:none}
+#lang{pointer-events:auto;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:17px}
+#lang:hover{border-color:var(--gold)}
+</style>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<style>
+#env{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:80px 16px 40px;background:radial-gradient(ellipse 70% 60% at 50% 42%,#fcf9f3,#efe6d6 80%);transition:opacity 1s 2s,visibility 0s 3s}
+#env.open{opacity:0;visibility:hidden}
+.envelope{position:relative;width:min(460px,88vw);aspect-ratio:1.5;perspective:1600px}
+.envelope::before{content:"";position:absolute;left:4%;right:4%;bottom:-6%;height:14%;background:radial-gradient(ellipse at 50% 50%,#4a382955,transparent 70%);filter:blur(6px);z-index:-1}
+.e-back{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='280' viewBox='0 0 200 280'%3E%3Crect width='200' height='280' fill='%233b2c23'/%3E%3Cg%3E%3Cg fill='none' stroke='none' stroke-width='1.7000000000000002' stroke-linecap='round' stroke-linejoin='round' transform='translate(-0.8 -0.8)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%238c6d42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0.9 0.9)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4b47c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 0)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(-100 140)'%3E%3Cg fill='none' stroke='none' stroke-width='1.7000000000000002' stroke-linecap='round' stroke-linejoin='round' transform='translate(-0.8 -0.8)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%238c6d42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0.9 0.9)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4b47c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 0)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(100 140)'%3E%3Cg fill='none' stroke='none' stroke-width='1.7000000000000002' stroke-linecap='round' stroke-linejoin='round' transform='translate(-0.8 -0.8)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%238c6d42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0.9 0.9)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4b47c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 0)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/120px auto;box-shadow:0 1px 1px #0000001a,0 10px 18px -8px #4a38294d,0 40px 60px -34px #4a382980}
+.e-back::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000,#0000 30%,#0004)}
+.letter{position:absolute;left:7%;right:7%;top:5%;height:88%;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;gap:4px;background:url(linen.png),#fffbf4;border-radius:2px;color:#3e2f26;box-shadow:0 0 0 1px #fffdf8 inset,0 0 0 4px #fffbf4 inset,0 0 0 5px #d8bd8a inset,0 4px 14px #3e2f2626;transition:transform 1.1s cubic-bezier(.3,.7,.2,1) 1s}
+.letter>span{font-family:'Allison',cursive;font-size:clamp(40px,9vw,60px);line-height:1;background:linear-gradient(170deg,#94703f 10%,#e2c690 40%,#a88250 58%,#d9bb84 78%,#8e6a3c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[lang=ar] .letter>span{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,7vw,42px);line-height:1.5}
+.letter small{font-size:15px;font-weight:600;color:#8a6a42}
+.e-front{position:absolute;inset:0;z-index:2;border-radius:3px;background:url(linen.png),linear-gradient(180deg,#f3ebdd,#eadfcb);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.e-front::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#0000 49.8%,#b9a17c22 50%,#fff5 50.2%,#0000 50.5%),linear-gradient(to top left,#0000 49.8%,#b9a17c22 50%,#fff5 50.2%,#0000 50.5%),linear-gradient(90deg,#00000010,#0000 12%,#0000 88%,#00000010)}
+.e-front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#0000,#5a46360d)}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:top;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,0,.3,1) .4s,z-index 0s .9s}
+.ff,.fb{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ff{background:url(linen.png),linear-gradient(180deg,#f6efe3,#ece2d0 85%,#e4d7c0)}
+.fb{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 0);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='280' viewBox='0 0 200 280'%3E%3Crect width='200' height='280' fill='%233b2c23'/%3E%3Cg%3E%3Cg fill='none' stroke='none' stroke-width='1.7000000000000002' stroke-linecap='round' stroke-linejoin='round' transform='translate(-0.8 -0.8)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%238c6d42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0.9 0.9)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4b47c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 0)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(-100 140)'%3E%3Cg fill='none' stroke='none' stroke-width='1.7000000000000002' stroke-linecap='round' stroke-linejoin='round' transform='translate(-0.8 -0.8)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%238c6d42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0.9 0.9)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4b47c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 0)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(100 140)'%3E%3Cg fill='none' stroke='none' stroke-width='1.7000000000000002' stroke-linecap='round' stroke-linejoin='round' transform='translate(-0.8 -0.8)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%238c6d42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0.9 0.9)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4b47c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 0)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M100 60C84 40 58 36 44 50C30 64 36 86 54 88C68 89 74 76 66 68C60 62 52 66 54 72'/%3E%3Cpath d='M100 60C92 76 76 88 58 100C44 109 30 108 22 100'/%3E%3Cpath d='M58 100C52 112 54 124 64 128C72 131 78 124 74 118'/%3E%3Cpath d='M44 50C38 38 40 26 50 20C58 16 66 22 62 30'/%3E%3Cpath d='M80 44C76 34 80 26 88 24'/%3E%3Cpath d='M22 100C14 92 4 94 2 102'/%3E%3Cpath d='M66 92C70 100 78 104 86 102C80 96 74 92 66 92Z'/%3E%3Cpath d='M36 74C28 76 22 72 20 64C28 64 34 68 36 74Z'/%3E%3C/g%3E%3Cpath d='M100 60C96 52 96 44 100 36C104 44 104 52 100 60Z'/%3E%3Ccircle cx='100' cy='68' r='2.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/120px auto}
+.flapshade{position:absolute;left:0;right:0;top:0;height:60%;z-index:2;clip-path:polygon(0 0,100% 0,50% 100%);transform:translateY(5px);background:#4a382940;filter:blur(3px);transition:opacity .4s .4s}
+#env.open .flapshade{opacity:0}
+.seal{position:absolute;left:50%;top:60%;z-index:4;width:min(104px,24%);aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;border-radius:50%;cursor:pointer;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .5s .15s}
+.seal img{display:block;width:100%;height:100%}
+.seal:hover{transform:translate(-50%,-53%) scale(1.04)}
+#env.open .seal{transform:translate(-50%,-80%) scale(1.15) rotate(-8deg);opacity:0}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .letter{transform:translateY(-62%)}
+.tap{display:flex;align-items:center;gap:14px;margin:0;font-size:21px;font-style:italic;color:#8a6a42}
+.tap::before,.tap::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,#0000,#c4a57a)}.tap::after{transform:scaleX(-1)}
+html[lang=ar] .tap{font-style:normal}
+#env.open .tap{opacity:0;transition:opacity .4s}
+.tap span{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+</style>
+<div id="env">
+<div class="envelope">
+<div class="e-back"></div>
+<div class="letter" aria-hidden="true"><span class="en">Mario &amp; Mariam</span><span class="ar">ماريو ومريم</span><small><span class="en">11 · 01 · 2027</span><span class="ar">١١ · ١ · ٢٠٢٧</span></small></div>
+<div class="e-front"></div>
+<div class="flapshade"></div>
+<div class="flap"><div class="ff"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8834f"/><stop offset=".3" stop-color="#f0dcae"/><stop offset=".5" stop-color="#b48f5e"/><stop offset=".72" stop-color="#ecd5a3"/><stop offset="1" stop-color="#9c7646"/></linearGradient></defs><polyline points="1.2,0 50,97.6 98.8,0" fill="none" stroke="url(#gf)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polyline points="4.5,0 50,90.6 95.5,0" fill="none" stroke="url(#gf)" stroke-width=".7" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div><div class="fb"></div></div>
+<button class="seal" id="seal" type="button"><img src="seal.png" alt=""><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"><span class="en">Open the invitation</span><span class="ar">افتح الدعوة</span></span></button>
+</div>
+<p class="tap"><span class="en">Tap the seal to open your invitation</span><span class="ar">اضغط على الختم لفتح الدعوة</span></p>
+</div>
+
+<style>
+#mute{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));inset-inline-end:18px;z-index:9;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--gold);display:grid;place-items:center;box-shadow:0 10px 24px -14px #3e2f2680}
+#mute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mute .off,#mute.muted .on{display:none}#mute.muted .off{display:block}
+#mute:not(.muted) .on{animation:beat 1.6s ease-in-out infinite;transform-origin:center}
+@keyframes beat{50%{transform:scale(1.12)}}
+</style>
+<button id="mute" type="button" hidden aria-label="Pause music">
+<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+</button>
+<audio id="au" src="canon.mp3" loop preload="metadata"></audio>
+<header>
+<button id="lang" type="button" aria-label="Switch language"><span class="en">عربي</span><span class="ar">English</span></button>
+</header>
+
+<style>
+.hero{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 16px 48px}
+.eyebrow{margin:0;font-size:clamp(19px,2.5vw,24px);font-weight:600;color:var(--gold);opacity:0;animation:up 1.2s .2s ease-out forwards}
+.eyebrow small{display:block;font-size:.85em;font-weight:400}
+.stage{position:relative;width:min(250px,58vw,26svh);aspect-ratio:300/380;margin-top:18px}
+.stage svg{position:absolute;inset:-6% -14% -2%;width:128%;height:108%;overflow:visible}
+.arch{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s .3s ease-in-out forwards}
+.arch.two{stroke-width:.7;animation-delay:.7s}
+.stage img{position:relative;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(22px);animation:up 1.6s 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+h1{margin:10px 0 0;font-family:'Allison',cursive;font-weight:400;font-size:clamp(56px,13vw,104px);line-height:1;color:var(--ink);clip-path:inset(0 100% 0 0);animation:write 2.4s 1.8s ease-in-out forwards;white-space:nowrap}
+html[lang=ar] h1{font-family:'Aref Ruqaa','Amiri',serif;font-size:clamp(48px,10vw,100px);line-height:1.35;clip-path:inset(0 0 0 100%);animation-name:writeR}
+h1 .amp{color:var(--line)}
+.invite{margin:8px 0 0;font-size:clamp(23px,3.1vw,30px);font-style:italic;color:var(--soft);max-width:44ch;opacity:0;animation:up 1.2s 3.4s ease-out forwards}
+html[lang=ar] .invite{font-style:normal;max-width:36ch}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes write{to{clip-path:inset(0 -10% 0 0)}}
+@keyframes writeR{to{clip-path:inset(0 0 0 -10%)}}
+</style>
+<main>
+<section class="hero">
+<p class="eyebrow">
+<span class="en">Together with their families</span>
+<span class="ar"><small>بفرحٍ في الرب</small>تتشرف عائلتا العروسين</span>
+</p>
+<div class="stage">
+<svg viewBox="0 0 400 420" aria-hidden="true" preserveAspectRatio="none">
+<path class="arch" d="M20 420 V170 C20 70 110 12 200 12 C290 12 380 70 380 170 V420"/>
+<path class="arch two" d="M34 420 V172 C34 82 116 26 200 26 C284 26 366 82 366 172 V420"/>
+</svg>
+<img alt="A bride and groom holding hands in front of a church" src="illus.webp">
+</div>
+<h1><span class="en">Mario <span class="amp">&amp;</span> Mariam</span><span class="ar">ماريو <span class="amp">و</span> مريم</span></h1>
+<p class="invite">
+<span class="en">invite you to celebrate the beginning of their forever</span>
+<span class="ar">بدعوتكم لحضور صلاة الإكليل المقدس لمشاركتهما فرحتهما</span>
+</p>
+
+<style>
+.count{margin-top:26px;opacity:0;animation:up 1.2s 3.9s ease-out forwards}
+.cd{display:flex;justify-content:center;gap:clamp(8px,2.4vw,22px);flex-wrap:wrap}
+.unit{width:clamp(72px,18vw,118px);padding:14px 4px 12px;background:url(linen.png),var(--paper);border:1px solid #d8bd8a;border-radius:999px 999px 14px 14px;box-shadow:0 18px 40px -26px #3e2f2655}
+.num{display:block;height:1.1em;overflow:hidden;font-size:clamp(38px,7vw,62px);font-weight:500;line-height:1.1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+html[lang=ar] .num{font-family:'Amiri',serif;font-weight:700;font-size:clamp(34px,6.2vw,54px)}
+.num b{display:block;font-weight:inherit}
+.num b.roll{animation:roll .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes roll{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+.lbl{display:block;margin-top:2px;font-size:18px;color:var(--gold)}
+.done{font-family:'Allison',cursive;font-size:64px;color:var(--gold);margin:0}
+html[lang=ar] .done{font-family:'Aref Ruqaa',serif;font-size:44px}
+</style>
+<div class="count" aria-live="polite">
+<div class="cd" id="cd">
+<div class="unit"><span class="num"><b id="d">–</b></span><span class="lbl"><span class="en">days</span><span class="ar">يوم</span></span></div>
+<div class="unit"><span class="num"><b id="h">–</b></span><span class="lbl"><span class="en">hours</span><span class="ar">ساعة</span></span></div>
+<div class="unit"><span class="num"><b id="m">–</b></span><span class="lbl"><span class="en">minutes</span><span class="ar">دقيقة</span></span></div>
+<div class="unit"><span class="num"><b id="s">–</b></span><span class="lbl"><span class="en">seconds</span><span class="ar">ثانية</span></span></div>
+</div>
+<p class="done" id="done" hidden><span class="en">Today is the day</span><span class="ar">اليوم يوم الفرح</span></p>
+</div>
+</section>
+
+<style>
+.band{position:relative;z-index:1;background:url(linen.png),var(--bg);box-shadow:inset 0 -1px 0 #d8bd8a;color:var(--ink);padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(28px,4vw,56px);text-align:center}
+.card h2{margin:0;font-family:'Allison',cursive;font-weight:400;font-size:70px;line-height:1.05;background:linear-gradient(170deg,#94703f 10%,#d9bb84 40%,#a88250 58%,#cfae74 78%,#8e6a3c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[lang=ar] .card h2{font-family:'Aref Ruqaa',serif;font-size:42px;line-height:1.4}
+.card .big{margin:10px 0 0;color:var(--ink);font-size:clamp(29px,3.4vw,36px);font-weight:500;line-height:1.25}
+.card p{margin:6px 0 0;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:20px;padding:0 24px;border:1px solid #c4a57a;border-radius:999px;background:url(linen.png),var(--paper);color:var(--ink);text-decoration:none;font-size:19px;box-shadow:0 10px 22px -16px #4a382980;transition:background .3s,color .3s}
+.btn:hover{background:#8a6a42;color:#fffaf2}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.orn{display:block;width:120px;height:14px;margin:0 auto 18px;stroke:#c4a57a;fill:none}
+</style>
+
+<style>
+.verse{position:relative;z-index:1;text-align:center;padding:clamp(48px,7vw,96px) max(5vw,16px);background:url(linen.png),var(--paper);box-shadow:inset 0 1px 0 #d8bd8a,inset 0 -1px 0 #d8bd8a}
+.verse blockquote{margin:0 auto;max-width:28ch;font-size:clamp(29px,4vw,44px);font-style:italic;line-height:1.3;color:var(--ink)}
+html[lang=ar] .verse blockquote{font-style:normal;font-size:clamp(29px,3.8vw,42px);line-height:1.7;max-width:26ch}
+.verse cite{display:block;margin-top:16px;font-style:normal;font-size:20px;color:var(--gold)}
+.verse .orn2{display:block;width:44px;height:44px;margin:0 auto 14px;fill:none;stroke:var(--line);stroke-width:1.2}
+</style>
+<section class="verse">
+<svg class="orn2" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4v36M10 16h24"/><circle cx="22" cy="16" r="9"/></svg>
+<blockquote>
+<span class="en">“This is the day which the LORD hath made; we will rejoice and be glad in it.”</span>
+<span class="ar">«هذَا هُوَ الْيَوْمُ الَّذِي صَنَعَهُ الرَّبُّ، نَبْتَهِجُ وَنَفْرَحُ فِيهِ»</span>
+<cite><span class="en">Psalm 118:24</span><span class="ar">مزمور ١١٨: ٢٤</span></cite>
+</blockquote>
+</section>
+
+<section class="band">
+<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h48M72 7h48M60 0l3 4.5 4.5 2.5-4.5 2.5L60 14l-3-4.5L52.5 7 57 4.5z"/></svg>
+<div class="grid">
+<div class="card">
+<h2><span class="en">When</span><span class="ar">الموعد</span></h2>
+<p class="big"><span class="en">Monday 11 January 2027</span><span class="ar">الاثنين ١١ يناير ٢٠٢٧</span></p>
+<p class="big" style="margin-top:2px"><span class="en">6:30 PM</span><span class="ar">السادسة والنصف مساءً</span></p>
+<a class="btn" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="en">Add to calendar</span><span class="ar">أضف إلى التقويم</span></a>
+</div>
+<div class="card">
+<h2><span class="en">Where</span><span class="ar">المكان</span></h2>
+<p class="big"><span class="en">Church of Archangel Michael</span><span class="ar">كنيسة رئيس الملائكة ميخائيل</span></p>
+<p class="big" style="margin-top:2px"><span class="en">Sheraton, Cairo</span><span class="ar">شيراتون · القاهرة</span></p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Church%20of%20Archangel%20Michael%2C%20Sheraton%2C%20Cairo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="en">Open in Maps</span><span class="ar">افتح الخريطة</span></a>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+footer{position:relative;z-index:1;text-align:center;padding:56px 16px 64px}
+footer .sig{margin:0;font-family:'Allison',cursive;font-size:clamp(54px,9vw,80px);line-height:1;color:var(--gold)}
+html[lang=ar] footer .sig{font-family:'Aref Ruqaa',serif;font-size:44px;line-height:1.5}
+footer p{margin:8px 0 0;color:var(--soft)}
+</style>
+<footer>
+<p class="sig"><span class="en">Mario &amp; Mariam</span><span class="ar">ماريو ومريم</span></p>
+<p><span class="en">We can’t wait to celebrate with you</span><span class="ar">ننتظركم لتشاركونا فرحتنا</span></p>
+</footer>
+
+<script>
+{
+const T = Date.UTC(2027, 0, 11, 16, 30, 0); // 6:30 PM Cairo (UTC+2)
+const root = document.documentElement;
+const el = id => document.getElementById(id);
+
+// language
+const setLang = l => {
+  root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+  el('lang').setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+  try { localStorage.setItem('mm-lang', l); } catch (e) {}
+  last = {}; tick();
+};
+let last = {};
+el('lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+
+// calendar link
+const q = new URLSearchParams({
+  action: 'TEMPLATE',
+  text: 'Mario & Mariam — Wedding',
+  dates: '20270111T163000Z/20270111T183000Z',
+  location: 'Church of Archangel Michael, Sheraton, Cairo',
+  details: 'Holy matrimony of Mario & Mariam'
+});
+el('cal').href = 'https://calendar.google.com/calendar/render?' + q.toString();
+
+// countdown
+const fmt = (n, pad) => {
+  const s = pad ? String(n).padStart(2, '0') : String(n);
+  return root.lang === 'ar' ? s.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : s;
+};
+const set = (id, v) => {
+  if (last[id] === v) return;
+  const b = el(id);
+  b.textContent = v;
+  if (last[id] !== undefined) { b.classList.remove('roll'); void b.offsetWidth; b.classList.add('roll'); }
+  last[id] = v;
+};
+function tick() {
+  let diff = Math.max(0, T - Date.now());
+  if (diff === 0) { el('cd').hidden = true; el('done').hidden = false; return; }
+  const s = Math.floor(diff / 1000);
+  set('d', fmt(Math.floor(s / 86400)));
+  set('h', fmt(Math.floor(s % 86400 / 3600), true));
+  set('m', fmt(Math.floor(s % 3600 / 60), true));
+  set('s', fmt(s % 60, true));
+}
+let saved = null;
+try { saved = localStorage.getItem('mm-lang'); } catch (e) {}
+setLang(saved === 'ar' ? 'ar' : 'en');
+setInterval(tick, 1000);
+
+// petals
+const cv = el('petals'), cx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, P = [];
+const cols = ['#f2d4d0', '#ead2b8', '#f6e6e0', '#e8c9a8', '#fbefe6'];
+const make = top => ({
+  x: Math.random() * W, y: top ? -20 - Math.random() * H : Math.random() * H,
+  r: 5 + Math.random() * 7, vy: .25 + Math.random() * .55, sw: Math.random() * 6.28,
+  sp: .006 + Math.random() * .01, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02,
+  c: cols[Math.floor(Math.random() * cols.length)], a: .45 + Math.random() * .45
+});
+const size = () => {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(Math.min(34, W / 30));
+  while (P.length < n) P.push(make(false));
+  P.length = n;
+};
+addEventListener('resize', size); size();
+const petal = p => {
+  cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = p.a;
+  cx.fillStyle = p.c; cx.beginPath();
+  cx.moveTo(0, -p.r);
+  cx.bezierCurveTo(p.r * .9, -p.r * .6, p.r * .7, p.r * .6, 0, p.r);
+  cx.bezierCurveTo(-p.r * .7, p.r * .6, -p.r * .9, -p.r * .6, 0, -p.r);
+  cx.fill(); cx.restore();
+};
+function frame() {
+  cx.clearRect(0, 0, W, H);
+  for (const p of P) {
+    p.sw += p.sp; p.y += p.vy; p.x += Math.sin(p.sw) * .6; p.rot += p.vr;
+    if (p.y > H + 20) Object.assign(p, make(true), { y: -20 });
+    petal(p);
+  }
+  if (!still) requestAnimationFrame(frame);
+}
+frame();
+
+// envelope + music
+const au = el('au'), mute = el('mute'), env = el('env');
+let fadeT;
+const fadeTo = (v) => { clearInterval(fadeT); fadeT = setInterval(() => {
+  const d = v - au.volume; if (Math.abs(d) < .03) { au.volume = v; clearInterval(fadeT); if (v === 0) au.pause(); return; }
+  au.volume = Math.min(1, Math.max(0, au.volume + Math.sign(d) * .03)); }, 60); };
+const play = () => { au.volume = 0; const p = au.play(); if (p) p.then(() => fadeTo(.55)).catch(() => mute.classList.add('muted')); };
+const openEnv = () => {
+  if (env.classList.contains('open')) return;
+  env.classList.add('open'); play(); mute.hidden = false;
+  setTimeout(() => root.classList.remove('closed'), still ? 0 : 1700);
+  setTimeout(() => env.remove(), still ? 50 : 3000);
+};
+el('seal').addEventListener('click', openEnv);
+env.addEventListener('click', e => { if (e.target === env || e.target.closest('.envelope')) openEnv(); });
+mute.addEventListener('click', () => {
+  if (au.paused || mute.classList.contains('muted')) { mute.classList.remove('muted'); mute.setAttribute('aria-label','Pause music'); play(); }
+  else { mute.classList.add('muted'); mute.setAttribute('aria-label','Play music'); fadeTo(0); }
+});
+
+}
+</script>
+</body>
+</html>
